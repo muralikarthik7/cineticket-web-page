@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Your Bookings</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<h1>Your Booking History</h1>
+<a href="/movies" style="margin-left:20px;">⬅ Back to Movies</a>
+
+<div id="history" style="padding:20px;"></div>
+
+<script>
+fetch("/api/history")
+  .then(res => res.json())
+  .then(bookings => {
+    if (bookings.length === 0) {
+      document.getElementById("history").innerHTML = "<p>No bookings yet.</p>";
+      return;
+    }
+
+    let html = "";
+    bookings.forEach(b => {
+      html += `
+        <div class="details-container" style="margin-bottom:20px;">
+          <p><strong>Movie ID:</strong> ${b.movieId}</p>
+          <p><strong>Showtime:</strong> ${b.showtime}</p>
+          <p><strong>Seats:</strong> ${b.seats}</p>
+          <p><strong>Date:</strong> ${new Date(b.bookingDate).toLocaleString()}</p>
+        </div>
+      `;
+    });
+
+    document.getElementById("history").innerHTML = html;
+  });
+</script>
+
+</body>
+</html>
